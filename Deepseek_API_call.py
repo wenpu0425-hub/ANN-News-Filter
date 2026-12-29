@@ -2,18 +2,20 @@ import json
 import os
 from openai import OpenAI
 
-with open('ANN_news_data.json', 'r', encoding='utf-8') as myFile:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+with open(os.path.join(BASE_DIR, 'ANN_news_data.json'), 'r', encoding='utf-8') as myFile:
     news_list = json.load(myFile)
 print("successfully loaded", {len(news_list)}, "pieces of news")
 
 client = OpenAI(
-    api_key= os.getenv("DEEPSEEK_API_KEY"),
-    base_url="https://api.deepseek.com"
+    api_key=os.getenv("KIMI_API_KEY"),
+    base_url="https://api.moonshot.cn/v1"
 )
 
 API_json = []
 
-with open("prompt.txt", "r", encoding="utf-8") as f:
+with open(os.path.join(BASE_DIR, "prompt.txt"), "r", encoding="utf-8") as f:
     prompt = f.read()
 
 for i in range (len(news_list)):
@@ -24,20 +26,19 @@ for i in range (len(news_list)):
     ]
 
     response = client.chat.completions.create(
-        model = "deepseek-flash"
-        messages = messages
-        stream = False
-        reasoning_effort="low"
-        extra_body={"thinking": {"type": "enabled"}}
+        model = "kimi-k3.2-flash",
+        messages = messages,
+        stream = False,
+        reasoning_effort="low",
+        extra_body={"thinking": {"type": "enabled"}},
         response_format={"type": "json_object"}
-        temperature = 0.3
     )
     print(response.choices[0].message.content)
     API_json.append(response.choices[0].message.content)
 
 try:
-    with open('API_data.json', 'w', encoding='utf-8') as myFile:
+    with open(os.path.join(BASE_DIR, 'API_data.json'), 'w', encoding='utf-8') as myFile:
         json.dump( API_json , myFile, ensure_ascii = False, indent=2)
     print("API_data file writing complete")
 except Exception as e:
-    print(f"API_data file writing fail: {e}")
+    raise SystemExit(f"API_data file writing fail: {e}")

@@ -2,7 +2,9 @@ import json
 import requests
 import os
 
-with open('API_data.json', 'r', encoding='utf-8') as myFile:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+with open(os.path.join(BASE_DIR, 'API_data.json'), 'r', encoding='utf-8') as myFile:
     summary_list = json.load(myFile)
 print("successfully loaded", len(summary_list), "pieces of news")
 
@@ -24,6 +26,13 @@ for i in range (len(summary_list)):
         summary += f"第{j}条新闻"  # the j-th news
         summary += "—————————————————————————————"
         summary += real_dict["summary"]
+
+try:
+    with open(os.path.join(BASE_DIR, 'Server_push_result.txt'), 'w', encoding='utf-8') as myFile:
+        myFile.write(summary)
+    print("Server_push_result.txt writing complete,", j, "pieces of important news")
+except Exception as e:
+    print(f"Server_push_result.txt writing fail: {e}")
 
 summary_split = summary.split("\n\n")
 interval = 5
