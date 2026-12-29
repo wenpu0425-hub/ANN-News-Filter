@@ -36,5 +36,5 @@ jobs:
 
         run: |
           python ANN_first_page_catch.py
-          python Deepseek_API_call.py
+          python API_Call.py
           python Server_message_send.py

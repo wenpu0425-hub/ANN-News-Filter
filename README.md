@@ -23,8 +23,8 @@ Server酱推送重要新闻
 负责从 ANN 首页抓取新闻链接、日期、标题和正文，并保存到 ANN_news_data.json。
 网络超时、HTTP 429 和 5xx 错误最多尝试五次；单篇新闻缺少有效链接、日期、标题或正文时跳过。如果没有抓取到有效新闻，程序会退出并保留原有数据文件。
 
-`Deepseek_API_call.py`
-读取新闻数据，调用 Kimi K3.2 Flash 对每条新闻进行分析，以 JSON 格式输出筛选结果并保存到 `API_data.json`。沿用原有脚本文件名以兼容运行命令。
+`API_Call.py`
+读取新闻数据，调用 Kimi K3.2 Flash 对每条新闻进行分析，以 JSON 格式输出筛选结果并保存到 `API_data.json`。
 
 `Server_message_send.py`
 读取 Kimi 的分析结果，将被标记为重要的新闻整理后，通过 Server酱推送。
@@ -76,7 +76,7 @@ $env:SERVER_KEY = 'your-serverchan-url'
 
 ```bash
 python ANN_first_page_catch.py
-python Deepseek_API_call.py
+python API_Call.py
 python Server_message_send.py
 ```
 
